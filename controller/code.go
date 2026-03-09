@@ -22,11 +22,11 @@ const (
 	CodeNotSamePassword ResCode = 2005 // 两次输入的密码不一致
 )
 
-// ------------ 脚本模块错误码（3000-3999）------------
+// ------------ 用例模块错误码（3000-3999）------------
 const (
-	CodeScriptExists    ResCode = 3001 // 脚本已存在
-	CodeScriptNotExists ResCode = 3002 // 脚本不存在
-	CodeRunScriptFailed ResCode = 3003 // 运行脚本失败
+	CodeCaseExists    ResCode = 3001 // 脚本已存在
+	CodeCaseNotExists ResCode = 3002 // 脚本不存在
+	CodeRunCaseFailed ResCode = 3003 // 运行脚本失败
 )
 
 // ------------ 任务/设备模块错误码（4000-4999）------------
@@ -45,10 +45,10 @@ var codeMsgMap = map[ResCode]string{
 	CodeServerBusy:      "服务器繁忙",
 	CodeNeedLogin:       "需要登录",
 	CodeInvalidToken:    "无效的Token",
-	CodeScriptExists:    "脚本已存在",
-	CodeScriptNotExists: "脚本不存在",
+	CodeCaseExists:      "用例已存在",
+	CodeCaseNotExists:   "用例不存在",
 	CodeInvalidUser:     "用户不对应",
-	CodeRunScriptFailed: "脚本运行初始化失败",
+	CodeRunCaseFailed:   "用例运行初始化失败",
 	CodeTaskNotExists:   "任务不存在",
 	CodeCmdRunFailed:    "cmd命令执行失败",
 	CodeNoDevices:       "没有可用的设备",

@@ -20,14 +20,16 @@ func SetupRouter() *gin.Engine {
 	// 注册
 	v1 := r.Group("/api/v1")
 	{
-		r.POST("/api/v1/register", controller.RegisterHandler)
-		r.POST("/api/v1/login", controller.LoginHandler)
-		v1.GET("/ping", func(c *gin.Context) {
-			c.JSON(200, gin.H{
-				"message": "pong",
-			})
-			return
-		})
+		// 用户注册和登录接口
+		v1.POST("register", controller.RegisterHandler)
+		v1.POST("login", controller.LoginHandler)
+
+		v1.Use(middleware.JWTAuthMiddleware())
+		{
+			// 添加一条测试用例
+			v1.POST("case", controller.AddCaseHandler)
+		}
+
 	}
 	r.GET("/swagger/*any", gs.WrapHandler(swaggerFiles.Handler))
 
