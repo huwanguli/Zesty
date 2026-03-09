@@ -1,0 +1,19 @@
+time=2026-03-08T18:14:10.392+08:00 level=INFO msg="init logger success"
+time=2026-03-08T18:14:10.418+08:00 level=INFO msg="init mysql success"
+time=2026-03-08T18:14:10.418+08:00 level=ERROR msg="init redis failed" !BADKEY="{Key:error Type:26 Integer:0 String: Interface:dial tcp 127.0.0.1:6379: connectex: No connection could be made because the target machine actively refused it.}"
+time=2026-03-08T18:15:53.020+08:00 level=INFO msg="init logger success"
+time=2026-03-08T18:15:53.038+08:00 level=INFO msg="init mysql success"
+time=2026-03-08T18:15:53.039+08:00 level=ERROR msg="init redis failed" !BADKEY="dial tcp 127.0.0.1:6379: connectex: No connection could be made because the target machine actively refused it."
+time=2026-03-08T18:16:59.662+08:00 level=INFO msg="init logger success"
+time=2026-03-08T18:16:59.680+08:00 level=INFO msg="init mysql success"
+time=2026-03-08T18:16:59.681+08:00 level=ERROR msg="init redis failed" error="dial tcp 127.0.0.1:6379: connectex: No connection could be made because the target machine actively refused it."
+{"time":"2026-03-08 18:19:09","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-08 18:19:09","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-08 18:19:09","level":"ERROR","msg":"init redis failed","error":"dial tcp 127.0.0.1:6379: connectex: No connection could be made because the target machine actively refused it."}
+{"time":"2026-03-09 15:43:30","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 15:43:30","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 15:43:30","level":"ERROR","msg":"init redis failed","error":"dial tcp 127.0.0.1:6379: connectex: No connection could be made because the target machine actively refused it."}
+{"time":"2026-03-09 15:43:55","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 15:43:55","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 15:43:55","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 15:45:06","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/api/v1/ping","query":"","ip":"127.0.0.1","latency":"529.3µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
