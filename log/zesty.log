@@ -17,3 +17,139 @@ time=2026-03-08T18:16:59.681+08:00 level=ERROR msg="init redis failed" error="di
 {"time":"2026-03-09 15:43:55","level":"INFO","msg":"init mysql success"}
 {"time":"2026-03-09 15:43:55","level":"INFO","msg":"init redis success"}
 {"time":"2026-03-09 15:45:06","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/api/v1/ping","query":"","ip":"127.0.0.1","latency":"529.3µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 16:58:55","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 16:58:55","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 16:58:55","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 16:59:08","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 16:59:08","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 16:59:08","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 17:02:50","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 17:02:50","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 17:02:50","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 17:03:11","level":"ERROR","msg":"RegisterHandler with invalid param","error":"json: cannot unmarshal string into Go struct field ParamRegister.role of type bool"}
+{"time":"2026-03-09 17:03:11","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"527.1µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:03:45","level":"ERROR","msg":"RegisterHandler with invalid param","error":"json: cannot unmarshal string into Go struct field ParamRegister.role of type bool"}
+{"time":"2026-03-09 17:03:45","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"0s","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:06:27","level":"ERROR","msg":"RegisterHandler with invalid param","error":"json: cannot unmarshal string into Go struct field ParamRegister.role of type bool"}
+{"time":"2026-03-09 17:06:27","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"0s","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:07:17","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 17:07:17","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 17:07:17","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 17:07:25","level":"ERROR","msg":"RegisterHandler with not same password","error":"两次输入的密码不一致"}
+{"time":"2026-03-09 17:07:25","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"504.3µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:07:29","level":"ERROR","msg":"logic Register Error ","error":"Error 1146 (42S02): Table 'autoplay_hub_go.sys_users' doesn't exist"}
+{"time":"2026-03-09 17:07:29","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"9.1577ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:07:56","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 17:07:56","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 17:07:56","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 17:08:04","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"10.8226ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:08:19","level":"ERROR","msg":"logic Register Error ","error":"用户已存在"}
+{"time":"2026-03-09 17:08:19","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"3.5987ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:08:49","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 17:08:49","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 17:08:49","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 17:08:54","level":"ERROR","msg":"logic Register Error ","error":"用户已存在"}
+{"time":"2026-03-09 17:08:54","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"1.0225ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:08:55","level":"ERROR","msg":"logic Register Error ","error":"用户已存在"}
+{"time":"2026-03-09 17:08:55","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"903.3µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:08:56","level":"ERROR","msg":"logic Register Error ","error":"用户已存在"}
+{"time":"2026-03-09 17:08:56","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"1.177ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:09:14","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"9.4862ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 17:09:35","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"8.9685ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 18:14:30","level":"ERROR","msg":"RegisterHandler with not same password","error":"两次输入的密码不一致"}
+{"time":"2026-03-09 18:14:30","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"505.7µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 18:17:45","level":"INFO","msg":"HTTP Request","status":404,"method":"post","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"0s","user_agent":"Go-http-client/1.1","errors":""}
+{"time":"2026-03-09 18:18:45","level":"INFO","msg":"HTTP Request","status":404,"method":"post","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"0s","user_agent":"Go-http-client/1.1","errors":""}
+{"time":"2026-03-09 18:22:47","level":"ERROR","msg":"RegisterHandler with not same password","error":"两次输入的密码不一致"}
+{"time":"2026-03-09 18:22:47","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"0s","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 18:22:48","level":"ERROR","msg":"RegisterHandler with not same password","error":"两次输入的密码不一致"}
+{"time":"2026-03-09 18:22:48","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"691.5µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 18:23:40","level":"ERROR","msg":"RegisterHandler with invalid param","error":"json: cannot unmarshal number into Go struct field ParamRegister.password of type string"}
+{"time":"2026-03-09 18:23:40","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"0s","user_agent":"Go-http-client/1.1","errors":""}
+{"time":"2026-03-09 18:24:38","level":"ERROR","msg":"RegisterHandler with not same password","error":"两次输入的密码不一致"}
+{"time":"2026-03-09 18:24:38","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"645µs","user_agent":"Go-http-client/1.1","errors":""}
+{"time":"2026-03-09 18:25:06","level":"ERROR","msg":"RegisterHandler with not same password","error":"两次输入的密码不一致"}
+{"time":"2026-03-09 18:25:06","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"127.0.0.1","latency":"0s","user_agent":"Go-http-client/1.1","errors":""}
+{"time":"2026-03-09 18:42:19","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 18:42:19","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 18:42:19","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.html","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-initializer.js","query":"","ip":"::1","latency":"524.5µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","query":"","ip":"::1","latency":"3.1818ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-bundle.js","query":"","ip":"::1","latency":"5.5936ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/doc.json","query":"","ip":"::1","latency":"330.3µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:34","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/favicon-32x32.png","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:41","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/doc.json","query":"","ip":"::1","latency":"651.1µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:42:41","level":"INFO","msg":"HTTP Request","status":404,"method":"GET","path":"/favicon.ico","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:43:34","level":"ERROR","msg":"RegisterHandler with not same password","error":"两次输入的密码不一致"}
+{"time":"2026-03-09 18:43:34","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"::1","latency":"958.8µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 18:44:22","level":"ERROR","msg":"logic Register Error ","error":"用户已存在"}
+{"time":"2026-03-09 18:44:22","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/register","query":"","ip":"::1","latency":"2.5854ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:13:29","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 19:13:29","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 19:13:29","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 19:14:17","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/login","query":"","ip":"127.0.0.1","latency":"1.6338ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 19:14:51","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 19:14:51","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 19:14:51","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.html","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui.css","query":"","ip":"::1","latency":"503.7µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-initializer.js","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","query":"","ip":"::1","latency":"566.3µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-bundle.js","query":"","ip":"::1","latency":"7.6742ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/doc.json","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:14:57","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/favicon-32x32.png","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:15:31","level":"ERROR","msg":"logic Login Error ","error":"密码错误"}
+{"time":"2026-03-09 19:15:31","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/login","query":"","ip":"::1","latency":"4.3792ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:16","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 19:17:16","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 19:17:16","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.html","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","query":"","ip":"::1","latency":"519.9µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-initializer.js","query":"","ip":"::1","latency":"545.3µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-bundle.js","query":"","ip":"::1","latency":"7.8717ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/doc.json","query":"","ip":"::1","latency":"875.8µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:22","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/favicon-32x32.png","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:46","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 19:17:46","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 19:17:46","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 19:17:50","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.html","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:50","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:50","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:50","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","query":"","ip":"::1","latency":"521.3µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:50","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-initializer.js","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:50","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-bundle.js","query":"","ip":"::1","latency":"7.1844ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:51","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/doc.json","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:17:51","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/favicon-32x32.png","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:18:58","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 19:18:58","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 19:18:58","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 19:19:04","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.html","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:19:04","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:19:04","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui.css","query":"","ip":"::1","latency":"546µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:19:04","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-initializer.js","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:19:04","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","query":"","ip":"::1","latency":"504.8µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:19:05","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-bundle.js","query":"","ip":"::1","latency":"7.8216ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:19:05","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/doc.json","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:19:05","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/favicon-32x32.png","query":"","ip":"::1","latency":"320.7µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:03","level":"INFO","msg":"init logger success"}
+{"time":"2026-03-09 19:20:03","level":"INFO","msg":"init mysql success"}
+{"time":"2026-03-09 19:20:03","level":"INFO","msg":"init redis success"}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.html","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/index.css","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui.css","query":"","ip":"::1","latency":"538.6µs","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-initializer.js","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","query":"","ip":"::1","latency":"2.0988ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/swagger-ui-bundle.js","query":"","ip":"::1","latency":"7.9224ms","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/doc.json","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:20:08","level":"INFO","msg":"HTTP Request","status":200,"method":"GET","path":"/swagger/favicon-32x32.png","query":"","ip":"::1","latency":"0s","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36","errors":""}
+{"time":"2026-03-09 19:33:08","level":"ERROR","msg":"logic Login Error ","error":"密码错误"}
+{"time":"2026-03-09 19:33:08","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/login","query":"","ip":"127.0.0.1","latency":"3.5549ms","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 19:33:13","level":"ERROR","msg":"logic Login Error ","error":"用户不存在"}
+{"time":"2026-03-09 19:33:13","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/login","query":"","ip":"127.0.0.1","latency":"505.5µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
+{"time":"2026-03-09 19:33:17","level":"INFO","msg":"HTTP Request","status":200,"method":"POST","path":"/api/v1/login","query":"","ip":"127.0.0.1","latency":"525.9µs","user_agent":"PostmanRuntime/7.51.1","errors":""}
