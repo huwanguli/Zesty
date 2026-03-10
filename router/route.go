@@ -32,6 +32,10 @@ func SetupRouter() *gin.Engine {
 			v1.GET("cases", controller.GetCaseListHandler)
 			// 查看单条测试用例 (path id)
 			v1.GET("case/:id", controller.GetCaseDetailHandler)
+			// 修改单条测试用例 (path id)
+			v1.PATCH("case/:id", controller.UpdateCaseHandler)
+			// 删除单条测试用例 (path id)
+			//v1.DELETE("case/:id", controller.DeleteCaseHandler)
 		}
 
 	}

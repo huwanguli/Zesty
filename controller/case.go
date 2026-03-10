@@ -134,3 +134,68 @@ func GetCaseDetailHandler(c *gin.Context) {
 	// 3.返回响应
 	ResponseSuccess(c, data)
 }
+
+// UpdateCaseHandler 修改单条测试用例
+// @Summary 修改单条测试用例
+// @Description 修改单条用例的接口
+// @Tags Case相关接口
+// @Accept application/json
+// @Produce application/json
+// @Param Authorization header string true "Bearer 用户令牌"
+// @Param  caseID path string true "相关参数"
+// @Param  updateFields body ApiParamCase true "相关参数"
+// @Success 200 {object} _ResponseCaseList
+// @Router /cases/{id} [PATCH]
+func UpdateCaseHandler(c *gin.Context) {
+	// 1.获取参数以及参数校验
+	updateFields := make(map[string]any)
+
+	if err := c.ShouldBindJSON(&updateFields); err != nil {
+		logger.L().Error("UpdateCaseHandler ShouldBindJSON err:", "error", err)
+		ResponseError(c, CodeInvalidParam)
+		return
+	}
+	if len(updateFields) == 0 {
+		logger.L().Error("UpdateCaseHandler with empty updateFields")
+		ResponseError(c, CodeInvalidParam)
+		return
+	}
+	caseID, err := getCurrentRouteCaseID(c)
+	if err != nil {
+		logger.L().Error("UpdateCaseHandler getCurrentRouteCaseID err:", "error", err)
+		ResponseError(c, CodeInvalidParam)
+		return
+	}
+	// 获取参数
+	userID, role, err := getCurrentUserIDAndRole(c)
+	if errors.Is(err, ErrorUserNotLogin) {
+		logger.L().Error("UpdateCaseHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeNeedLogin)
+		return
+	} else if err != nil {
+		logger.L().Error("UpdateCaseHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeServerBusy)
+		return
+	}
+	// 2.业务处理
+	data, err := logic.UpdateCase(caseID, role, userID, updateFields)
+	if errors.Is(err, mysql.ErrorCaseNotExist) {
+		logger.L().Error("logic UpdateCase err:", "error", err)
+		ResponseError(c, CodeCaseNotExists)
+		return
+	} else if errors.Is(err, mysql.ErrorNoPermission) {
+		logger.L().Error("logic UpdateCase err:", "error", err)
+		ResponseError(c, CodeNoPermission)
+		return
+	} else if errors.Is(err, logic.ErrorUpdateCaseFailed) {
+		logger.L().Error("logic UpdateCase err:", "error", err)
+		ResponseError(c, CodeUpdateCaseFailed)
+		return
+	} else if err != nil {
+		logger.L().Error("logic UpdateCase err:", "error", err)
+		ResponseError(c, CodeServerBusy)
+		return
+	}
+	// 3.返回响应
+	ResponseSuccess(c, data)
+}

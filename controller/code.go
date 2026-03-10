@@ -24,10 +24,11 @@ const (
 
 // ------------ 用例模块错误码（3000-3999）------------
 const (
-	CodeCaseExists    ResCode = 3001 // 脚本已存在
-	CodeCaseNotExists ResCode = 3002 // 脚本不存在
-	CodeRunCaseFailed ResCode = 3003 // 运行脚本失败
-	CodeNoPermission  ResCode = 3004 // 没有权限操作该用例
+	CodeCaseExists       ResCode = 3001 // 脚本已存在
+	CodeCaseNotExists    ResCode = 3002 // 脚本不存在
+	CodeRunCaseFailed    ResCode = 3003 // 运行脚本失败
+	CodeNoPermission     ResCode = 3004 // 没有权限操作该用例
+	CodeUpdateCaseFailed ResCode = 3005
 )
 
 // ------------ 任务/设备模块错误码（4000-4999）------------
@@ -38,23 +39,24 @@ const (
 )
 
 var codeMsgMap = map[ResCode]string{
-	CodeSuccess:         "success",
-	CodeInvalidParam:    "请求参数错误",
-	CodeUserExists:      "用户已存在",
-	CodeUserNotExists:   "用户不存在",
-	CodeInvalidPassword: "用户名或密码错误",
-	CodeServerBusy:      "服务器繁忙",
-	CodeNeedLogin:       "需要登录",
-	CodeInvalidToken:    "无效的Token",
-	CodeCaseExists:      "用例已存在",
-	CodeCaseNotExists:   "用例不存在",
-	CodeInvalidUser:     "用户不对应",
-	CodeRunCaseFailed:   "用例运行初始化失败",
-	CodeNoPermission:    "权限不足",
-	CodeTaskNotExists:   "任务不存在",
-	CodeCmdRunFailed:    "cmd命令执行失败",
-	CodeNoDevices:       "没有可用的设备",
-	CodeNotSamePassword: "两次输入的密码不一致",
+	CodeSuccess:          "success",
+	CodeInvalidParam:     "请求参数错误",
+	CodeUserExists:       "用户已存在",
+	CodeUserNotExists:    "用户不存在",
+	CodeInvalidPassword:  "用户名或密码错误",
+	CodeServerBusy:       "服务器繁忙",
+	CodeNeedLogin:        "需要登录",
+	CodeInvalidToken:     "无效的Token",
+	CodeCaseExists:       "用例已存在",
+	CodeCaseNotExists:    "用例不存在",
+	CodeInvalidUser:      "用户不对应",
+	CodeRunCaseFailed:    "用例运行初始化失败",
+	CodeNoPermission:     "权限不足",
+	CodeTaskNotExists:    "任务不存在",
+	CodeCmdRunFailed:     "cmd命令执行失败",
+	CodeNoDevices:        "没有可用的设备",
+	CodeNotSamePassword:  "两次输入的密码不一致",
+	CodeUpdateCaseFailed: "修改用例失败",
 }
 
 func (res ResCode) Msg() string {

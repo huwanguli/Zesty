@@ -63,3 +63,11 @@ func GetCaseDetailByCaseID(caseID string) (caseDetail *model.Case, err error) {
 	err = db.Get(caseDetail, sqlStr, caseID)
 	return
 }
+
+func UpdateCase(newCase *model.Case) (err error) {
+	sqlStr := `UPDATE test_cases
+			   SET case_name = ?, test_category = ?, case_type = ?, module = ?, priority = ?, is_public = ?, case_content = ?
+			   WHERE case_id = ?`
+	_, err = db.Exec(sqlStr, newCase.CaseName, newCase.TestCategory, newCase.CaseType, newCase.Module, newCase.Priority, newCase.IsPublic, newCase.CaseContent, newCase.CaseID)
+	return
+}
