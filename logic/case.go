@@ -68,6 +68,15 @@ func UpdateCase(caseID, role string, userID int, updateFields map[string]any) (d
 	return data, mysql.UpdateCase(data)
 }
 
+func DeleteCase(caseID, role string, userID int) error {
+	_, err := GetCaseDetailByCaseID(caseID, role, userID)
+	if err != nil {
+		return err
+	}
+
+	return mysql.DeleteCase(caseID)
+}
+
 // updateSpecifiedFields updates the specified fields of a Case struct based on the provided updateFields map. It returns an error if any field is invalid or if the value type does not match the expected type for that field.
 func updateSpecifiedFields(data *model.Case, updateFields map[string]any) error {
 	for field, value := range updateFields {

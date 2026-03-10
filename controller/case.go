@@ -199,3 +199,51 @@ func UpdateCaseHandler(c *gin.Context) {
 	// 3.返回响应
 	ResponseSuccess(c, data)
 }
+
+// DeleteCaseHandler 删除单条测试用例
+// @Summary 删除单条测试用例
+// @Description 删除单条用例的接口
+// @Tags Case相关接口
+// @Accept application/json
+// @Produce application/json
+// @Param Authorization header string true "Bearer 用户令牌"
+// @Param  caseID path string true "相关参数"
+// @Success 200 {object} _ResponseUsually
+// @Router /cases/{id} [DELETE] 修改单条测试用例
+func DeleteCaseHandler(c *gin.Context) {
+	// 1.获取参数以及参数校验
+	caseID, err := getCurrentRouteCaseID(c)
+	if err != nil {
+		logger.L().Error("DeleteCaseHandler getCurrentRouteCaseID err:", "error", err)
+		ResponseError(c, CodeInvalidParam)
+		return
+	}
+	// 获取参数
+	userID, role, err := getCurrentUserIDAndRole(c)
+	if errors.Is(err, ErrorUserNotLogin) {
+		logger.L().Error("DeleteCaseHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeNeedLogin)
+		return
+	} else if err != nil {
+		logger.L().Error("DeleteCaseHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeServerBusy)
+		return
+	}
+	// 2.业务处理
+	err = logic.DeleteCase(caseID, role, userID)
+	if errors.Is(err, mysql.ErrorCaseNotExist) {
+		logger.L().Error("logic DeleteCase err:", "error", err)
+		ResponseError(c, CodeCaseNotExists)
+		return
+	} else if errors.Is(err, mysql.ErrorNoPermission) {
+		logger.L().Error("logic DeleteCase err:", "error", err)
+		ResponseError(c, CodeNoPermission)
+		return
+	} else if err != nil {
+		logger.L().Error("logic DeleteCase err:", "error", err)
+		ResponseError(c, CodeDeleteCaseFailed)
+		return
+	}
+	// 3.返回响应
+	ResponseSuccess(c, nil)
+}

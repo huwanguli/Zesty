@@ -1,0 +1,565 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "zesty 是一个基于Go语言开发的分布式测试平台，旨在提供一个高效、可靠的测试环境，支持多种测试类型和丰富的功能特性，帮助开发者和测试人员更好地进行软件测试和质量保障。",
+        "title": "zesty API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "Kanon"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8081",
+    "basePath": "/api/v1",
+    "paths": {
+        "/case": {
+            "post": {
+                "description": "添加一条测试用例的接口，用户可以通过该接口添加一条测试用例",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Case相关接口"
+                ],
+                "summary": "添加一条测试用例接口",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer 用户令牌",
+                        "name": "Authorization",
+                        "in": "header"
+                    },
+                    {
+                        "description": "相关参数",
+                        "name": "AddCaseParam",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.ApiParamCase"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseUsually"
+                        }
+                    }
+                }
+            }
+        },
+        "/cases": {
+            "get": {
+                "description": "查看所有用例的接口",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Case相关接口"
+                ],
+                "summary": "查看所有测试用例",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer 用户令牌",
+                        "name": "Authorization",
+                        "in": "header"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "相关参数",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "相关参数",
+                        "name": "size",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseCaseList"
+                        }
+                    }
+                }
+            }
+        },
+        "/cases/{id}": {
+            "get": {
+                "description": "查看单条用例的接口",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Case相关接口"
+                ],
+                "summary": "查看单条测试用例",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer 用户令牌",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "相关参数",
+                        "name": "caseID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseCaseList"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "删除单条用例的接口",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Case相关接口"
+                ],
+                "summary": "删除单条测试用例",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer 用户令牌",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "相关参数",
+                        "name": "caseID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseUsually"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "修改单条用例的接口",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Case相关接口"
+                ],
+                "summary": "修改单条测试用例",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer 用户令牌",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "相关参数",
+                        "name": "caseID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "相关参数",
+                        "name": "updateFields",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.ApiParamCase"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseCaseList"
+                        }
+                    }
+                }
+            }
+        },
+        "/login": {
+            "post": {
+                "description": "账号登录的接口，用户可以通过该接口登录账号",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User相关接口"
+                ],
+                "summary": "账号登录接口",
+                "parameters": [
+                    {
+                        "description": "相关参数",
+                        "name": "registerParam",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/model.ParamLogin"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseLogin"
+                        }
+                    }
+                }
+            }
+        },
+        "/register": {
+            "post": {
+                "description": "账号注册的接口，用户可以通过该接口注册账号",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User相关接口"
+                ],
+                "summary": "账号注册接口",
+                "parameters": [
+                    {
+                        "description": "相关参数",
+                        "name": "registerParam",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/model.ParamRegister"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseUsually"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "controller.ApiParamCase": {
+            "type": "object",
+            "required": [
+                "case_content",
+                "case_id",
+                "case_name",
+                "case_type",
+                "module",
+                "test_category"
+            ],
+            "properties": {
+                "case_content": {
+                    "description": "CaseContent 用例内容，包含测试步骤、预期结果等信息，格式为JSON字符串",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "case_id": {
+                    "description": "CaseID 用例ID，唯一标识一个测试用例,可自定义但不可重复",
+                    "type": "string"
+                },
+                "case_name": {
+                    "type": "string"
+                },
+                "case_type": {
+                    "description": "CaseType     测试用例类型 如功能测试/冒烟测试/回归测试等",
+                    "type": "string"
+                },
+                "is_public": {
+                    "description": "IsPublic     是否公开 0-私密 1-公开 默认 0",
+                    "type": "integer"
+                },
+                "module": {
+                    "description": "Module       模块分类 如登录模块/订单模块等",
+                    "type": "string"
+                },
+                "priority": {
+                    "description": "Priority     优先级 如P0/P1/P2等",
+                    "type": "string"
+                },
+                "test_category": {
+                    "description": "TestCategory 测试大类分类 如接口自动化/UI自动化/性能测试等",
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "controller.ResCode": {
+            "type": "integer",
+            "format": "int64",
+            "enum": [
+                1000,
+                1001,
+                1002,
+                1003,
+                1004,
+                2001,
+                2002,
+                2003,
+                2004,
+                2005,
+                3001,
+                3002,
+                3003,
+                3004,
+                3005,
+                3006,
+                4001,
+                4002,
+                4003
+            ],
+            "x-enum-comments": {
+                "CodeCaseExists": "脚本已存在",
+                "CodeCaseNotExists": "脚本不存在",
+                "CodeCmdRunFailed": "命令执行失败",
+                "CodeInvalidParam": "参数无效",
+                "CodeInvalidPassword": "密码错误",
+                "CodeInvalidToken": "令牌无效",
+                "CodeInvalidUser": "用户无效",
+                "CodeNeedLogin": "需要登录",
+                "CodeNoDevices": "无可用设备",
+                "CodeNoPermission": "没有权限操作该用例",
+                "CodeNotSamePassword": "两次输入的密码不一致",
+                "CodeRunCaseFailed": "运行脚本失败",
+                "CodeServerBusy": "服务器繁忙",
+                "CodeSuccess": "成功",
+                "CodeTaskNotExists": "任务不存在",
+                "CodeUserExists": "用户已存在",
+                "CodeUserNotExists": "用户不存在"
+            },
+            "x-enum-descriptions": [
+                "成功",
+                "参数无效",
+                "服务器繁忙",
+                "需要登录",
+                "令牌无效",
+                "用户已存在",
+                "用户不存在",
+                "密码错误",
+                "用户无效",
+                "两次输入的密码不一致",
+                "脚本已存在",
+                "脚本不存在",
+                "运行脚本失败",
+                "没有权限操作该用例",
+                "",
+                "",
+                "任务不存在",
+                "命令执行失败",
+                "无可用设备"
+            ],
+            "x-enum-varnames": [
+                "CodeSuccess",
+                "CodeInvalidParam",
+                "CodeServerBusy",
+                "CodeNeedLogin",
+                "CodeInvalidToken",
+                "CodeUserExists",
+                "CodeUserNotExists",
+                "CodeInvalidPassword",
+                "CodeInvalidUser",
+                "CodeNotSamePassword",
+                "CodeCaseExists",
+                "CodeCaseNotExists",
+                "CodeRunCaseFailed",
+                "CodeNoPermission",
+                "CodeUpdateCaseFailed",
+                "CodeDeleteCaseFailed",
+                "CodeTaskNotExists",
+                "CodeCmdRunFailed",
+                "CodeNoDevices"
+            ]
+        },
+        "controller._ResponseCaseList": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "$ref": "#/definitions/controller.ResCode"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ApiCaseDetail"
+                    }
+                },
+                "msg": {
+                    "type": "string"
+                }
+            }
+        },
+        "controller._ResponseLogin": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "$ref": "#/definitions/controller.ResCode"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ApiUserDetail"
+                    }
+                },
+                "msg": {
+                    "type": "string"
+                }
+            }
+        },
+        "controller._ResponseUsually": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "$ref": "#/definitions/controller.ResCode"
+                },
+                "msg": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ApiCaseDetail": {
+            "type": "object",
+            "properties": {
+                "case_content": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "case_id": {
+                    "type": "string"
+                },
+                "case_name": {
+                    "type": "string"
+                },
+                "case_type": {
+                    "type": "string"
+                },
+                "is_public": {
+                    "type": "integer"
+                },
+                "module": {
+                    "type": "string"
+                },
+                "priority": {
+                    "type": "string"
+                },
+                "test_category": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.ApiUserDetail": {
+            "type": "object",
+            "properties": {
+                "role": {
+                    "type": "string"
+                },
+                "token": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "integer"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ParamLogin": {
+            "type": "object",
+            "required": [
+                "password",
+                "username"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ParamRegister": {
+            "type": "object",
+            "required": [
+                "password",
+                "re_password",
+                "username"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "re_password": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

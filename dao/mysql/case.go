@@ -71,3 +71,9 @@ func UpdateCase(newCase *model.Case) (err error) {
 	_, err = db.Exec(sqlStr, newCase.CaseName, newCase.TestCategory, newCase.CaseType, newCase.Module, newCase.Priority, newCase.IsPublic, newCase.CaseContent, newCase.CaseID)
 	return
 }
+
+func DeleteCase(caseID string) (err error) {
+	sqlStr := `DELETE FROM test_cases WHERE case_id = ?`
+	_, err = db.Exec(sqlStr, caseID)
+	return
+}

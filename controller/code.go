@@ -29,6 +29,7 @@ const (
 	CodeRunCaseFailed    ResCode = 3003 // 运行脚本失败
 	CodeNoPermission     ResCode = 3004 // 没有权限操作该用例
 	CodeUpdateCaseFailed ResCode = 3005
+	CodeDeleteCaseFailed ResCode = 3006
 )
 
 // ------------ 任务/设备模块错误码（4000-4999）------------
@@ -57,6 +58,7 @@ var codeMsgMap = map[ResCode]string{
 	CodeNoDevices:        "没有可用的设备",
 	CodeNotSamePassword:  "两次输入的密码不一致",
 	CodeUpdateCaseFailed: "修改用例失败",
+	CodeDeleteCaseFailed: "删除用例失败",
 }
 
 func (res ResCode) Msg() string {
