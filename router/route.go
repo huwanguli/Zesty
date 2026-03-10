@@ -28,6 +28,10 @@ func SetupRouter() *gin.Engine {
 		{
 			// 添加一条测试用例
 			v1.POST("case", controller.AddCaseHandler)
+			// 查看所有测试用例 (query page size )
+			v1.GET("cases", controller.GetCaseListHandler)
+			// 查看单条测试用例 (path id)
+			v1.GET("case/:id", controller.GetCaseDetailHandler)
 		}
 
 	}

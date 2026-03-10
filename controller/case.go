@@ -17,7 +17,7 @@ import (
 // @Accept application/json
 // @Produce application/json
 // @Param Authorization header string false "Bearer 用户令牌"
-// @Param  registerParam body model.ParamCase true "相关参数"
+// @Param  AddCaseParam body ApiParamCase true "相关参数"
 // @Success 200 {object} _ResponseUsually
 // @Router /case [post]
 func AddCaseHandler(c *gin.Context) {
@@ -51,4 +51,86 @@ func AddCaseHandler(c *gin.Context) {
 	}
 	// 3.返回响应
 	ResponseSuccess(c, nil)
+}
+
+// GetCaseListHandler 查看所有测试用例
+// @Summary 查看所有测试用例
+// @Description 查看所有用例的接口
+// @Tags Case相关接口
+// @Accept application/json
+// @Produce application/json
+// @Param Authorization header string false "Bearer 用户令牌"
+// @Param  page query int false "相关参数"
+// @Param  size query int false "相关参数"
+// @Success 200 {object} _ResponseCaseList
+// @Router /cases [GET]
+func GetCaseListHandler(c *gin.Context) {
+	// 1.获取参数以及参数校验
+	page, size := getPageInfo(c)
+	// 获取参数
+	userID, role, err := getCurrentUserIDAndRole(c)
+	if errors.Is(err, ErrorUserNotLogin) {
+		logger.L().Error("GetCaseListHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeNeedLogin)
+		return
+	} else if err != nil {
+		logger.L().Error("GetCaseListHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeServerBusy)
+		return
+	}
+	data, err := logic.GetCaseList(page, size, role, userID)
+	if err != nil {
+		logger.L().Error("logic GetCaseList err:", "error", err)
+		ResponseError(c, CodeServerBusy)
+		return
+	}
+	// 3.返回响应
+	ResponseSuccess(c, data)
+}
+
+// GetCaseDetailHandler 查看单条测试用例
+// @Summary 查看单条测试用例
+// @Description 查看单条用例的接口
+// @Tags Case相关接口
+// @Accept application/json
+// @Produce application/json
+// @Param Authorization header string true "Bearer 用户令牌"
+// @Param  caseID path string true "相关参数"
+// @Success 200 {object} _ResponseCaseList
+// @Router /cases/{id} [GET]
+func GetCaseDetailHandler(c *gin.Context) {
+	// 1.获取参数以及参数校验
+	caseID, err := getCurrentRouteCaseID(c)
+	if err != nil {
+		logger.L().Error("GetCaseDetailHandler getCurrentRouteCaseID err:", "error", err)
+		ResponseError(c, CodeInvalidParam)
+		return
+	}
+	// 获取参数
+	userID, role, err := getCurrentUserIDAndRole(c)
+	if errors.Is(err, ErrorUserNotLogin) {
+		logger.L().Error("GetCaseDetailHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeNeedLogin)
+		return
+	} else if err != nil {
+		logger.L().Error("GetCaseDetailHandler getCurrentUserIDAndRole err:", "error", err)
+		ResponseError(c, CodeServerBusy)
+		return
+	}
+	data, err := logic.GetCaseDetailByCaseID(caseID, role, userID)
+	if errors.Is(err, mysql.ErrorCaseNotExist) {
+		logger.L().Error("logic GetCaseDetail err:", "error", err)
+		ResponseError(c, CodeCaseNotExists)
+		return
+	} else if errors.Is(err, mysql.ErrorNoPermission) {
+		logger.L().Error("logic GetCaseDetail err:", "error", err)
+		ResponseError(c, CodeNoPermission)
+		return
+	} else if err != nil {
+		logger.L().Error("logic GetCaseDetail err:", "error", err)
+		ResponseError(c, CodeServerBusy)
+		return
+	}
+	// 3.返回响应
+	ResponseSuccess(c, data)
 }

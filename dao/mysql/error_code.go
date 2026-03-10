@@ -7,4 +7,6 @@ var (
 	ErrorUserNotExist    = errors.New("用户不存在")
 	ErrorInvalidPassword = errors.New("密码错误")
 	ErrorCaseExist       = errors.New("用例已存在")
+	ErrorCaseNotExist    = errors.New("用例不存在")
+	ErrorNoPermission    = errors.New("没有权限访问该用例")
 )

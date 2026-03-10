@@ -7,3 +7,8 @@ const (
 	PriorityP1 = "P1"
 	PriorityP2 = "P2"
 )
+
+const (
+	RoleAdmin = "admin"
+	RoleUser  = "user"
+)

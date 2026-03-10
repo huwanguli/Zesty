@@ -45,6 +45,18 @@ func getCurrentUserRole(c *gin.Context) (string, error) {
 	return role, nil
 }
 
+func getCurrentUserIDAndRole(c *gin.Context) (userID int, role string, err error) {
+	userID, err = getCurrentUserID(c)
+	if err != nil {
+		return
+	}
+	role, err = getCurrentUserRole(c)
+	if err != nil {
+		return
+	}
+	return
+}
+
 // 获取页码配置
 func getPageInfo(c *gin.Context) (int64, int64) {
 	pageStr := c.Query("page")
@@ -69,5 +81,14 @@ func getPageInfo(c *gin.Context) (int64, int64) {
 func getCurrentRouteID(c *gin.Context) (routeID int64, err error) {
 	idStr := c.Param("id")
 	routeID, err = strconv.ParseInt(idStr, 10, 64)
+	return
+}
+
+// 获取动态路由 caseID 参数
+func getCurrentRouteCaseID(c *gin.Context) (caseID string, err error) {
+	caseID = c.Param("id")
+	if caseID == "" {
+		err = ErrorInvalidID
+	}
 	return
 }
