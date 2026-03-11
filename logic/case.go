@@ -6,6 +6,7 @@ import (
 	"zesty/model"
 )
 
+// AddCase 添加用例
 func AddCase(p *model.ParamCase) error {
 	if err := mysql.CheckCaseExist(p.CaseID); err != nil {
 		return err
@@ -13,6 +14,7 @@ func AddCase(p *model.ParamCase) error {
 	return mysql.InsertCase(p)
 }
 
+// GetCaseList 获取用例列表
 func GetCaseList(page, size int64, role string, userid int) ([]*model.Case, error) {
 	data := make([]*model.Case, 0)
 	var err error
@@ -30,6 +32,7 @@ func GetCaseList(page, size int64, role string, userid int) ([]*model.Case, erro
 	return data, nil
 }
 
+// GetCaseDetailByCaseID 获取用例详情
 func GetCaseDetailByCaseID(caseID, userRole string, userID int) (*model.Case, error) {
 	caseDetail, err := mysql.GetCaseDetailByCaseID(caseID)
 	if err != nil {
@@ -44,6 +47,7 @@ func GetCaseDetailByCaseID(caseID, userRole string, userID int) (*model.Case, er
 	return caseDetail, nil
 }
 
+// UpdateCase 更新用例
 func UpdateCase(caseID, role string, userID int, updateFields map[string]any) (data *model.Case, err error) {
 	// 先根据 caseID 获取用例详情，判断权限
 	caseDetail, err := GetCaseDetailByCaseID(caseID, role, userID)
@@ -57,7 +61,7 @@ func UpdateCase(caseID, role string, userID int, updateFields map[string]any) (d
 		CaseName:     caseDetail.CaseName,
 		TestCategory: caseDetail.TestCategory,
 		CaseType:     caseDetail.CaseType,
-		Module:       caseDetail.Module,
+		SuiteID:      caseDetail.SuiteID,
 		Priority:     caseDetail.Priority,
 		IsPublic:     caseDetail.IsPublic,
 		CaseContent:  caseDetail.CaseContent,
@@ -68,6 +72,7 @@ func UpdateCase(caseID, role string, userID int, updateFields map[string]any) (d
 	return data, mysql.UpdateCase(data)
 }
 
+// DeleteCase 删除用例
 func DeleteCase(caseID, role string, userID int) error {
 	_, err := GetCaseDetailByCaseID(caseID, role, userID)
 	if err != nil {
@@ -99,9 +104,9 @@ func updateSpecifiedFields(data *model.Case, updateFields map[string]any) error 
 			} else {
 				return ErrorInvalidUpdateField
 			}
-		case "module":
+		case "SuiteID":
 			if v, ok := value.(string); ok {
-				data.Module = v
+				data.SuiteID = v
 			} else {
 				return ErrorInvalidUpdateField
 			}

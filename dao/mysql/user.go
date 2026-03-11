@@ -7,6 +7,7 @@ import (
 	"zesty/pkg/md5"
 )
 
+// CheckUserExist 检查用户是否存在
 func CheckUserExist(username string) error {
 	sqlStr := "select count(id) from sys_users where username=?"
 	var count int
@@ -19,6 +20,7 @@ func CheckUserExist(username string) error {
 	return nil
 }
 
+// InsertUser 插入用户
 func InsertUser(user *model.User) error {
 	sqlStr := "insert into sys_users(username,password,role) values(?,?,?)"
 	user.Password = md5.MD5Encrypt(user.Password)
@@ -26,6 +28,7 @@ func InsertUser(user *model.User) error {
 	return err
 }
 
+// Login 登录, 即检查用户名和密码是否正确, 若正确则将用户ID和角色写入传入的user对象中
 func Login(user *model.User) error {
 	trueUser := &model.User{}
 	sqlStr := "select id,username,password,role from sys_users where username=? "

@@ -36,6 +36,21 @@ func SetupRouter() *gin.Engine {
 			v1.PATCH("case/:id", controller.UpdateCaseHandler)
 			// 删除单条测试用例 (path id)
 			v1.DELETE("case/:id", controller.DeleteCaseHandler)
+
+			// 新建一个测试集
+			v1.POST("suite", controller.AddSuiteHandler)
+			// 查看所有测试集 (query page size)
+			v1.GET("suites", controller.GetSuiteListHandler)
+			// TODO 查看单条测试集 (path id)
+			//v1.GET("suite/:id", controller.GetSuiteDetailHandler)
+			// TODO 修改单条测试集 (path id)
+			//v1.PATCH("suite/:id", controller.UpdateSuiteHandler)
+			// TODO 删除单条测试集 (path id)
+			//v1.DELETE("suite/:id", controller.DeleteSuiteHandler)
+
+			// 创建一条任务
+			v1.POST("task", controller.AddTaskHandler)
+
 		}
 
 	}

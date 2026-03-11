@@ -19,8 +19,8 @@ func CheckCaseExist(caseID string) error {
 
 // InsertCase inserts a new test case into the database using the provided parameters.
 func InsertCase(p *model.ParamCase) error {
-	sqlStr := "insert into test_cases(case_id,user_id,case_name,test_category,case_type,module,priority,is_public,case_content) values(?,?,?,?,?,?,?,?,?)"
-	_, err := db.Exec(sqlStr, p.CaseID, p.UserID, p.CaseName, p.TestCategory, p.CaseType, p.Module, p.Priority, p.IsPublic, p.CaseContent)
+	sqlStr := "insert into test_cases(case_id,user_id,case_name,test_category,case_type,suite_id,priority,is_public,case_content) values(?,?,?,?,?,?,?,?,?)"
+	_, err := db.Exec(sqlStr, p.CaseID, p.UserID, p.CaseName, p.TestCategory, p.CaseType, p.SuiteId, p.Priority, p.IsPublic, p.CaseContent)
 	if err != nil {
 		return err
 	}
@@ -29,7 +29,7 @@ func InsertCase(p *model.ParamCase) error {
 
 // GetAllCases retrieves a paginated list of all test cases from the database, including the username of the case creator.
 func GetAllCases(page, size int64) (cases []*model.Case, err error) {
-	sqlStr := `SELECT tc.case_id, tc.user_id, tc.case_name, tc.test_category, tc.case_type, tc.module, tc.priority, tc.is_public, tc.case_content, su.username
+	sqlStr := `SELECT tc.case_id, tc.user_id, tc.case_name, tc.test_category, tc.case_type, tc.suite_id, tc.priority, tc.is_public, tc.case_content, su.username
                FROM test_cases tc
                LEFT JOIN sys_users su ON su.id = tc.user_id
                ORDER BY tc.created_at DESC
@@ -42,7 +42,7 @@ func GetAllCases(page, size int64) (cases []*model.Case, err error) {
 
 // GetCasesByUserID retrieves a paginated list of test cases that are either created by the specified user or are public, including the username of the case creator.
 func GetCasesByUserID(page, size int64, userID int) (cases []*model.Case, err error) {
-	sqlStr := `SELECT tc.case_id, tc.user_id, tc.case_name, tc.test_category, tc.case_type, tc.module, tc.priority, tc.is_public, tc.case_content, su.username
+	sqlStr := `SELECT tc.case_id, tc.user_id, tc.case_name, tc.test_category, tc.case_type, tc.suite_id, tc.priority, tc.is_public, tc.case_content, su.username
 			   FROM test_cases tc
 			   LEFT JOIN sys_users su ON su.id = tc.user_id
 			   WHERE tc.user_id = ? OR tc.is_public = 1
@@ -54,8 +54,9 @@ func GetCasesByUserID(page, size int64, userID int) (cases []*model.Case, err er
 	return
 }
 
+// GetCaseDetailByCaseID retrieves the details of a specific test case by its caseID, including the username of the case creator.
 func GetCaseDetailByCaseID(caseID string) (caseDetail *model.Case, err error) {
-	sqlStr := `SELECT tc.case_id, tc.user_id, tc.case_name, tc.test_category, tc.case_type, tc.module, tc.priority, tc.is_public, tc.case_content, su.username
+	sqlStr := `SELECT tc.case_id, tc.user_id, tc.case_name, tc.test_category, tc.case_type, tc.suite_id, tc.priority, tc.is_public, tc.case_content, su.username
 			   FROM test_cases tc
 			   LEFT JOIN sys_users su ON su.id = tc.user_id
 			   WHERE tc.case_id = ?`
@@ -64,14 +65,16 @@ func GetCaseDetailByCaseID(caseID string) (caseDetail *model.Case, err error) {
 	return
 }
 
+// UpdateCase updates the details of an existing test case in the database based on the provided newCase information.
 func UpdateCase(newCase *model.Case) (err error) {
 	sqlStr := `UPDATE test_cases
-			   SET case_name = ?, test_category = ?, case_type = ?, module = ?, priority = ?, is_public = ?, case_content = ?
+			   SET case_name = ?, test_category = ?, case_type = ?, suite_id = ?, priority = ?, is_public = ?, case_content = ?
 			   WHERE case_id = ?`
-	_, err = db.Exec(sqlStr, newCase.CaseName, newCase.TestCategory, newCase.CaseType, newCase.Module, newCase.Priority, newCase.IsPublic, newCase.CaseContent, newCase.CaseID)
+	_, err = db.Exec(sqlStr, newCase.CaseName, newCase.TestCategory, newCase.CaseType, newCase.SuiteID, newCase.Priority, newCase.IsPublic, newCase.CaseContent, newCase.CaseID)
 	return
 }
 
+// DeleteCase deletes a test case from the database based on the provided caseID.
 func DeleteCase(caseID string) (err error) {
 	sqlStr := `DELETE FROM test_cases WHERE case_id = ?`
 	_, err = db.Exec(sqlStr, caseID)

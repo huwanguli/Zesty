@@ -9,7 +9,7 @@ type Case struct {
 	CaseName     string          `json:"case_name" db:"case_name"`
 	TestCategory string          `json:"test_category" db:"test_category"`
 	CaseType     string          `json:"case_type" db:"case_type"`
-	Module       string          `json:"module" db:"module"`
+	SuiteID      string          `json:"suite_id" db:"suite_id"`
 	Priority     string          `json:"priority" db:"priority"`
 	IsPublic     int             `json:"is_public" db:"is_public"`
 	CaseContent  json.RawMessage `json:"case_content" db:"case_content"`

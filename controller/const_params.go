@@ -8,6 +8,8 @@ const (
 	PriorityP2 = "P2"
 )
 
+// 用户角色
+
 const (
 	RoleAdmin = "admin"
 	RoleUser  = "user"

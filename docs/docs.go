@@ -294,6 +294,90 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/suite": {
+            "post": {
+                "description": "添加一条测试用例集的接口，用户可以通过该接口添加一个测试用例集",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Suite相关接口"
+                ],
+                "summary": "添加一条测试用例集接口",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer 用户令牌",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "相关参数",
+                        "name": "AddCaseParam",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controller.ApiParamSuite"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseUsually"
+                        }
+                    }
+                }
+            }
+        },
+        "/suites": {
+            "get": {
+                "description": "查看所有用例集的接口",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Suite相关接口"
+                ],
+                "summary": "查看所有测试用例集",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bearer 用户令牌",
+                        "name": "Authorization",
+                        "in": "header"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "相关参数",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "相关参数",
+                        "name": "size",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/controller._ResponseSuiteList"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -304,7 +388,7 @@ const docTemplate = `{
                 "case_id",
                 "case_name",
                 "case_type",
-                "module",
+                "suite_id",
                 "test_category"
             ],
             "properties": {
@@ -330,16 +414,43 @@ const docTemplate = `{
                     "description": "IsPublic     是否公开 0-私密 1-公开 默认 0",
                     "type": "integer"
                 },
-                "module": {
-                    "description": "Module       模块分类 如登录模块/订单模块等",
-                    "type": "string"
-                },
                 "priority": {
                     "description": "Priority     优先级 如P0/P1/P2等",
                     "type": "string"
                 },
+                "suite_id": {
+                    "description": "SuiteID       模块分类 如登录模块/订单模块等",
+                    "type": "string"
+                },
                 "test_category": {
                     "description": "TestCategory 测试大类分类 如接口自动化/UI自动化/性能测试等",
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "controller.ApiParamSuite": {
+            "type": "object",
+            "required": [
+                "suite_id",
+                "suite_name"
+            ],
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "is_public": {
+                    "type": "integer"
+                },
+                "parent_suite_id": {
+                    "type": "string"
+                },
+                "suite_id": {
+                    "type": "string"
+                },
+                "suite_name": {
                     "type": "string"
                 },
                 "user_id": {
@@ -367,6 +478,7 @@ const docTemplate = `{
                 3004,
                 3005,
                 3006,
+                3007,
                 4001,
                 4002,
                 4003
@@ -407,6 +519,7 @@ const docTemplate = `{
                 "没有权限操作该用例",
                 "",
                 "",
+                "",
                 "任务不存在",
                 "命令执行失败",
                 "无可用设备"
@@ -428,6 +541,7 @@ const docTemplate = `{
                 "CodeNoPermission",
                 "CodeUpdateCaseFailed",
                 "CodeDeleteCaseFailed",
+                "CodeSuiteExists",
                 "CodeTaskNotExists",
                 "CodeCmdRunFailed",
                 "CodeNoDevices"
@@ -467,6 +581,23 @@ const docTemplate = `{
                 }
             }
         },
+        "controller._ResponseSuiteList": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "$ref": "#/definitions/controller.ResCode"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ApiSuiteDetail"
+                    }
+                },
+                "msg": {
+                    "type": "string"
+                }
+            }
+        },
         "controller._ResponseUsually": {
             "type": "object",
             "properties": {
@@ -499,10 +630,10 @@ const docTemplate = `{
                 "is_public": {
                     "type": "integer"
                 },
-                "module": {
+                "priority": {
                     "type": "string"
                 },
-                "priority": {
+                "suite_id": {
                     "type": "string"
                 },
                 "test_category": {
@@ -510,6 +641,32 @@ const docTemplate = `{
                 },
                 "user_id": {
                     "type": "integer"
+                }
+            }
+        },
+        "model.ApiSuiteDetail": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "is_public": {
+                    "type": "integer"
+                },
+                "parent_suite_id": {
+                    "type": "string"
+                },
+                "suite_id": {
+                    "type": "string"
+                },
+                "suite_name": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "integer"
+                },
+                "username": {
+                    "type": "string"
                 }
             }
         },

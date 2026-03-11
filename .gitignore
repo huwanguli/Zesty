@@ -2,3 +2,5 @@
 /config.yaml
 /log
 /tokens.txt
+/.air.toml
+/tmp
