@@ -49,3 +49,9 @@ func GetAllSuitesByUserID(page, size int64, userID int) (suites []*model.Suite, 
 	err = db.Select(&suites, sqlStr, userID, (page-1)*size, size)
 	return
 }
+
+func GetCasesBySuiteIDs(suiteID string) (cases []string, err error) {
+	sqlStr := `SELECT case_id FROM test_cases WHERE suite_id = ?`
+	err = db.Select(&cases, sqlStr, suiteID)
+	return
+}

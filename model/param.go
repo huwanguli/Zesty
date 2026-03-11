@@ -35,13 +35,6 @@ type ParamCase struct {
 	CaseContent json.RawMessage `json:"case_content" binding:"required"`
 }
 
-type ParamTask struct {
-	TaskID   string   `json:"task_id" binding:"required"`
-	UserID   int      `json:"user_id"`
-	TaskName string   `json:"task_name" binding:"required"`
-	Cases    []string `json:"cases" binding:"required"`
-}
-
 type ParamSuite struct {
 	SuiteID       string `json:"suite_id" binding:"required"`
 	UserID        int    `json:"user_id"`
@@ -49,4 +42,18 @@ type ParamSuite struct {
 	ParentSuiteID string `json:"parent_suite_id"`
 	Description   string `json:"description"`
 	IsPublic      int    `json:"is_public" binding:"required"`
+}
+
+// ParamTask 创建任务所需参数
+type ParamTask struct {
+	TaskID          string `json:"task_id" binding:"required"`
+	UserID          int    `json:"user_id"`
+	TaskName        string `json:"task_name" binding:"required"`
+	ExecuteStrategy string `json:"execute_strategy"`
+	Environment     string `json:"environment" binding:"required"`
+	// 是否是 Suite
+	IsSuite bool `json:"is_suite"`
+	// 若是 Suite 则传入 SuiteID, 若不是 Suite 则传入 CaseID
+	Suite string   `json:"suite"`
+	Cases []string `json:"cases"`
 }
