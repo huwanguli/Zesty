@@ -2,11 +2,11 @@ package mysql
 
 import (
 	"fmt"
+	"zesty/logger"
 	"zesty/settings"
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/jmoiron/sqlx"
-	"go.uber.org/zap"
 )
 
 // db小写不对外开放，保证对mysql数据库的操作只在mysql中进行
@@ -22,7 +22,7 @@ func Init(mc *settings.MySQLConfig) (err error) {
 	)
 	db, err = sqlx.Connect("mysql", dsn)
 	if err != nil {
-		zap.L().Error("connect mysql failed", zap.Error(err))
+		logger.L().Error("connect mysql failed", "error", err)
 		return
 	}
 	db.SetMaxOpenConns(mc.MaxOpenConns)

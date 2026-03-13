@@ -12,6 +12,7 @@ import (
 	"zesty/dao/mysql"
 	"zesty/dao/redis"
 	"zesty/logger"
+	"zesty/rabbitmq"
 	"zesty/router"
 	"zesty/settings"
 
@@ -57,6 +58,15 @@ func main() {
 	}
 	logger.L().Info("init redis success")
 	defer redis.Close()
+
+	// 初始化 RabbitMQ 连接
+	if err := rabbitmq.Init(settings.Conf.RabbitMQConfig); err != nil {
+		logger.L().Error("init RabbitMQ failed", "error", err)
+		return
+	}
+	logger.L().Info("init RabbitMQ success")
+	defer rabbitmq.Close()
+	
 	// 5. 初始化路由
 	r := router.SetupRouter()
 	//6.启动服务

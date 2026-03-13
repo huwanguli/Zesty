@@ -11,16 +11,17 @@ var Conf = new(AppConfig)
 
 // AppConfig 全局配置结构体
 type AppConfig struct {
-	Name          string `mapstructure:"name"`
-	Mode          string `mapstructure:"mode"`
-	Port          int    `mapstructure:"port"`
-	Version       string `mapstructure:"version"`
-	StartTime     string `mapstructure:"start_time"`
-	MachineID     int64  `mapstructure:"machine_id"`
-	*AuthConfig   `mapstructure:"auth"`
-	*LoggerConfig `mapstructure:"log"`
-	*MySQLConfig  `mapstructure:"mysql"`
-	*RedisConfig  `mapstructure:"redis"`
+	Name            string `mapstructure:"name"`
+	Mode            string `mapstructure:"mode"`
+	Port            int    `mapstructure:"port"`
+	Version         string `mapstructure:"version"`
+	StartTime       string `mapstructure:"start_time"`
+	MachineID       int64  `mapstructure:"machine_id"`
+	*AuthConfig     `mapstructure:"auth"`
+	*LoggerConfig   `mapstructure:"log"`
+	*MySQLConfig    `mapstructure:"mysql"`
+	*RedisConfig    `mapstructure:"redis"`
+	*RabbitMQConfig `mapstructure:"mq"`
 }
 
 // AuthConfig 认证相关配置结构体
@@ -56,6 +57,14 @@ type RedisConfig struct {
 	Password string `mapstructure:"password"`
 	DB       int    `mapstructure:"db"`
 	PoolSize int    `mapstructure:"pool_size"`
+}
+
+// RabbitMQConfig RabbitMQ配置相关结构体
+type RabbitMQConfig struct {
+	Host     string `mapstructure:"host"`
+	Port     int    `mapstructure:"port"`
+	User     string `mapstructure:"user"`
+	Password string `mapstructure:"password"`
 }
 
 // Init 配置文件初始化

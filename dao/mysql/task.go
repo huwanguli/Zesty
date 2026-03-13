@@ -5,6 +5,7 @@ import (
 	"zesty/model"
 )
 
+// CheckTaskExist 检查任务是否存在
 func CheckTaskExist(taskID string) (bool, error) {
 	sqlStr := `SELECT COUNT(task_id) FROM test_tasks WHERE task_id = ?`
 	var count int
@@ -13,6 +14,8 @@ func CheckTaskExist(taskID string) (bool, error) {
 	}
 	return count > 0, nil
 }
+
+// AddTask 添加任务，包括将任务信息写入test_tasks表和将任务与用例的关联信息写入test_task_case_relations表（使用事务保证数据一致性）
 func AddTask(p *model.ParamTask) error {
 	var exist bool
 	var err error
@@ -40,6 +43,7 @@ func AddTask(p *model.ParamTask) error {
 			err = tx.Commit()
 		}
 	}()
+	// 先将任务信息写入test_tasks表
 	sqlStr1 := `INSERT INTO test_tasks(task_id, user_id, task_name, execute_strategy, environment) VALUES (?, ?, ?, ?, ?)`
 	rs, err := tx.Exec(sqlStr1, p.TaskID, p.UserID, p.TaskName, p.ExecuteStrategy, p.Environment)
 	if err != nil {
