@@ -32,3 +32,10 @@ func Close() {
 		return
 	}
 }
+
+func GetConn() (*amqp.Connection, error) {
+	if rc == nil {
+		return nil, fmt.Errorf("RabbitMQ connection is not initialized")
+	}
+	return rc, nil
+}
